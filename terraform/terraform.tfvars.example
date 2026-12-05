@@ -1,0 +1,6 @@
+region = "us-west-2"
+vpc_id = "vpc-REPLACE"
+public_subnet_ids = ["subnet-PUBLIC1", "subnet-PUBLIC2"]
+private_subnet_ids = ["subnet-PRIVATE1", "subnet-PRIVATE2"]
+ami_id = "ami-REPLACE"
+allowed_http_cidr = "192.0.2.1/32"

@@ -1,0 +1,23 @@
+digraph AWS {
+ graph [bgcolor="white",rankdir=TB,pad=0.25,label="AWS | Escalabilidade horizontal — arquitetura do laboratório",labelloc=t,fontname="Arial"];
+ node [shape=box,style="rounded,filled",fillcolor="#fff4df",fontname="Arial"];
+ edge [fontname="Arial",color="#64748b"];
+ Internet [fillcolor="#e2e8f0"];
+ subgraph cluster_vpc {
+ label="VPC 10.0.0.0/16 · us-west-2"; color="#64748b";
+ ALB [label="Application Load Balancer\nHTTP 80 · duas sub-redes públicas",fillcolor="#e9d5ff"];
+ TG [label="Target Group · HTTP 80",fillcolor="#e9d5ff"];
+ subgraph cluster_asg {
+ label="Auto Scaling Group · mínimo 2 / máximo 4"; color="#d97706";
+ A [label="Private Subnet 1 · us-west-2a\n2 EC2 no pico",fillcolor="#dbeafe"];
+ B [label="Private Subnet 2 · us-west-2b\n2 EC2 no pico",fillcolor="#dbeafe"];
+ {rank=same; A; B;}
+ }
+ ALB -> TG; TG -> A; TG -> B;
+ }
+ CW [label="CloudWatch\nMeta CPU média 50%",fillcolor="#fce7f3"];
+ LT [label="AMI + Launch Template\nt3.micro"];
+ Internet -> ALB;
+ A -> CW [style=dashed,label="métricas"]; B -> CW [style=dashed];
+ CW -> A [style=dashed,label="política ASG"]; LT -> B [style=dashed,label="provisionamento"];
+}

@@ -1,0 +1,11 @@
+.terraform/
+*.tfstate
+*.tfstate.*
+*.tfvars
+*.tfplan
+.env
+.env.*
+.aws/
+*.pem
+*.key
+crash.log
