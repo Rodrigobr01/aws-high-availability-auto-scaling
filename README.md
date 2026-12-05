@@ -1,4 +1,12 @@
 # AWS High Availability & Auto Scaling
+[![AWS Infrastructure CI](https://github.com/Rodrigobr01/aws-high-availability-auto-scaling/actions/workflows/ci.yml/badge.svg?branch=main)](https://github.com/Rodrigobr01/aws-high-availability-auto-scaling/actions/workflows/ci.yml)
+
+![AWS](https://img.shields.io/badge/Cloud-AWS-FF9900)
+![Terraform](https://img.shields.io/badge/Terraform-Validated-844FBA)
+![Bash](https://img.shields.io/badge/Bash-ShellCheck_Passed-4EAA25)
+![IaC](https://img.shields.io/badge/Infrastructure_as_Code-Terraform-blue)
+![Status](https://img.shields.io/badge/Status-Portfolio_Project-success)
+
 
 Projeto de portfólio de Rodrigo Pereira Brizola — AWS re/Start, Escola da Nuvem.
 
